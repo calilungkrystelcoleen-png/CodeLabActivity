@@ -1,0 +1,137 @@
+print("=== 1. SINGLE INHERITANCE ===")
+class Animal:
+    def __init__(self, name):
+        self.name = name
+    
+    def speak(self):
+        return f"{self.name} makes a sound"
+
+class Dog(Animal):
+    def bark(self):
+        return f"{self.name} says Woof!"
+
+dog = Dog("Buddy")
+print(dog.speak())  
+print(dog.bark())   
+
+print()
+
+
+print("=== 2. MULTIPLE INHERITANCE ===")
+class Flyer:
+    def __init__(self, wings):
+        self.wings = wings
+    
+    def fly(self):
+        return f"Flying with {self.wings} wings"
+
+class Swimmer:
+    def __init__(self, fins):
+        self.fins = fins
+    
+    def swim(self):
+        return f"Swimming with {self.fins} fins"
+
+class Duck(Flyer, Swimmer):
+    def __init__(self):
+        Flyer.__init__(self, 2)
+        Swimmer.__init__(self, 2)
+    
+    def quack(self):
+        return "Quack quack!"
+
+duck = Duck()
+print(duck.fly())     
+print(duck.swim())     
+print(duck.quack())   
+
+print()
+
+print("=== 3. MULTILEVEL INHERITANCE ===")
+class Vehicle:
+    def __init__(self, brand):
+        self.brand = brand
+    
+    def start(self):
+        return f"{self.brand} vehicle started"
+
+class Car(Vehicle):
+    def __init__(self, brand, doors):
+        super().__init__(brand)
+        self.doors = doors
+    
+    def honk(self):
+        return "Beep beep!"
+
+class SportsCar(Car):
+    def __init__(self, brand, doors, turbo):
+        super().__init__(brand, doors)
+        self.turbo = turbo
+    
+    def race(self):
+        return f"{self.brand} SportsCar with turbo engaged!"
+
+sports_car = SportsCar("Ferrari", 2, True)
+print(sports_car.start())  
+print(sports_car.honk())   
+print(sports_car.race())   
+
+print()
+
+
+print("=== 4. HIERARCHICAL INHERITANCE ===")
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+    
+    def work(self):
+        return f"{self.name} is working"
+
+class Developer(Employee):
+    def code(self):
+        return f"{self.name} is writing Python code"
+
+class Manager(Employee):
+    def manage(self):
+        return f"{self.name} is managing the team"
+
+dev = Developer("Alice", 80000)
+mgr = Manager("Bob", 120000)
+
+print(dev.work())   
+print(dev.code())   
+print(mgr.work())   
+print(mgr.manage()) 
+
+print()
+
+
+print("=== 5. HYBRID INHERITANCE ===")
+class Person:
+    def __init__(self, name):
+        self.name = name
+    
+    def eat(self):
+        return f"{self.name} is eating"
+
+class Teacher(Person):
+    def teach(self):
+        return f"{self.name} is teaching"
+
+class Coder:
+    def code(self):
+        return f"{self.name} is coding"
+
+class TeachingAssistant(Teacher, Coder):  
+    def __init__(self, name):
+        Person.__init__(self, name)
+    
+    def assist(self):
+        return f"{self.name} is assisting students"
+
+ta = TeachingAssistant("Carol")
+print(ta.eat())     
+print(ta.teach())   
+print(ta.code())    
+print(ta.assist())  
